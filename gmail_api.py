@@ -642,7 +642,8 @@ def delete_emails_by_sender(sender_email):
                 time.sleep(1)
         
         # Remove from results immediately
-        delete_scan_results = [r for r in delete_scan_results if r["email"] != sender_email]
+        if sender_index is not None:
+            del delete_scan_results[sender_index]
         
         return {
             "success": True,
